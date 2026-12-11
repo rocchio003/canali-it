@@ -125,3 +125,80 @@ def test_render_keeps_epg_header_and_attributes():
     m3u, full = sel.render([item], ['http://epg/1.xml.gz', 'http://epg/2.xml.gz'])
     assert m3u.splitlines()[0] == '#EXTM3U x-tvg-url="http://epg/1.xml.gz,http://epg/2.xml.gz" url-tvg="http://epg/1.xml.gz,http://epg/2.xml.gz"'
     assert 'tvg-id="Rai1.it"' in m3u and 'group-title="Rai"' in m3u and 'tvg-id="Rai1.it"' in full
+
+
+PREFS = {'normalize_groups': True, 'sort_by_group': True, 'exclude_radio': True,
+         'regional_mode': 'local', 'exceptions': ('rtv san marino', 'san marino rtv')}
+
+
+def apply_prefs(specs, prefs=None):
+    channels, items = {}, []
+    for i, (name, lcn, scope, group) in enumerate(specs):
+        key = f'K{i}'
+        channels[key] = [{**ch(name), 'group_title': group, 'tvg_id': ''}]
+        items.append({'channel': key, 'members': [key], 'name': name, 'lcn': lcn, 'scope': scope})
+    return sel.apply_preferences(items, channels, {'A': 0}, prefs or PREFS)
+
+
+def test_canonical_group_synonyms_and_fallback():
+    assert sel.canonical_group('Sports') == 'Sport'
+    assert sel.canonical_group('Movies') == 'Cinema'
+    assert sel.canonical_group('Musica') == 'Musica & Radio'
+    assert sel.canonical_group('Notizie') == 'News'
+    assert sel.canonical_group('Bambini e ragazzi') == 'Ragazzi'
+    assert sel.canonical_group('Comedy;Series') == 'Serie & TV'
+    assert sel.canonical_group('RAKUTEN - Film') == 'Cinema'
+    assert sel.canonical_group('') == 'Altri canali'
+    assert sel.canonical_group('Undefined') == 'Altri canali'
+    assert sel.canonical_group('Categoria Nuova') == 'Categoria Nuova'
+
+
+def test_canonical_group_name_overrides():
+    assert sel.canonical_group('', "Rai 3 TGR Sicilia") == 'Rai 3 TGR'
+    assert sel.canonical_group('DTV', 'La7 cinema') == 'Cinema'
+    assert sel.canonical_group('Radio', 'RTV San Marino') == 'Altri canali'
+
+
+def test_apply_preferences_regional_mode_local():
+    kept, excluded = apply_prefs([
+        ('Antenna Sicilia', 10, 'sicilia', 'Rai'),
+        ('Tele Local', None, None, 'Italy'),
+        ('Canale Locale', None, None, 'Regionali'),
+        ('Italia Channel', 123, 'national', 'Italy'),
+        ('Rai 1', 1, 'national', 'Rai'),
+    ])
+    assert [(i['name'], i['group_title']) for i in kept] == [
+        ('Rai 1', 'Rai'), ('Italia Channel', 'Altri canali')]
+    assert {e['name']: e['reason'] for e in excluded} == {
+        'Antenna Sicilia': 'regional', 'Tele Local': 'regional', 'Canale Locale': 'regional'}
+    kept, excluded = apply_prefs([
+        ('Euronews Italian', None, None, 'Italy'),
+        ('Rai Italia Nord America', None, None, 'Italy'),
+    ])
+    assert {i['name'] for i in kept} == {'Euronews Italian', 'Rai Italia Nord America'}
+    assert not excluded
+
+
+def test_apply_preferences_radio_without_false_positives():
+    kept, excluded = apply_prefs([
+        ('Radio 105 TV', 66, 'national', 'Musica'),
+        ('RTL 102.5', 36, 'national', 'Italy'),
+        ('Deluxe Lounge', None, None, 'RAKUTEN - Musica'),
+        ('Telemontecarlo', None, None, 'Altre tv'),
+        ('Teenage Mutant Ninja Turtles', None, None, 'Bambini e ragazzi'),
+        ('RTV San Marino', 550, 'national', 'Radio'),
+    ])
+    assert {e['name'] for e in excluded} == {'Radio 105 TV', 'RTL 102.5', 'Deluxe Lounge'}
+    assert {i['name'] for i in kept} == {'Telemontecarlo', 'Teenage Mutant Ninja Turtles', 'RTV San Marino'}
+    assert {i['name']: i['group_title'] for i in kept}['RTV San Marino'] == 'Altri canali'
+
+
+def test_apply_preferences_sorts_by_group_then_lcn():
+    kept, _ = apply_prefs([
+        ('Alpha Sport', None, None, 'Sports'),
+        ('Film Uno', 300, 'national', 'Movies'),
+        ('Rai Due', 2, 'national', 'Rai'),
+        ('Rai Uno', 1, 'national', 'Rai'),
+    ])
+    assert [(i['name'], i['group_title']) for i in kept] == [
+        ('Rai Uno', 'Rai'), ('Rai Due', 'Rai'), ('Alpha Sport', 'Sport'), ('Film Uno', 'Cinema')]
