@@ -1,0 +1,22 @@
+# Preferenze della playlist generata: raggruppamento per categoria ed esclusioni.
+# Applicate da src/selector.py dopo la pulizia (cleanup) e prima della Quality Selection.
+
+groups:
+  # sostituisce i group-title eterogenei delle sorgenti con categorie canoniche
+  normalize: true
+  # ordina il file per gruppo (poi LCN crescente, poi nome); tvg-chno resta invariato
+  sort_by_group: true
+
+exclude:
+  # rimuove le stazioni radio (anche le visual radio: Radio 105, RTL 102.5, Deejay TV, ...)
+  radio: true
+  # off      = nessuna esclusione regionale
+  # official = solo canali con LCN regionale ufficiale (scope != national)
+  # groups   = official + gruppi sorgente Regionali/Sicilia
+  # local    = groups + TV locali senza LCN nei gruppi Italy/Undefined/General
+  regional_mode: local
+
+# nomi (confronto senza maiuscole/accenti) mai esclusi dal filtro radio
+exceptions:
+  - RTV San Marino
+  - San Marino RTV
