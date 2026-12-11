@@ -26,6 +26,8 @@ QUARANTINE_FILE = OUTPUT_DIR / "quarantine_technical_final.json"
 DISPLAY_NAMES_FILE = BASE_DIR / "config" / "display_names.json"
 MERGES_FILE = BASE_DIR / "config" / "editorial_merges.json"
 OFFICIAL_DOMAINS_FILE = BASE_DIR / "config" / "official_domains.yaml"
+PREFS_FILE = BASE_DIR / "config" / "playlist_preferences.yaml"
+EXCLUDED_FILE = OUTPUT_DIR / "excluded_channels.json"
 EPG_FILE = OUTPUT_DIR / "epg_sources.json"
 DUPLICATE_STREAMS_FILE = OUTPUT_DIR / "lcn_duplicate_streams_removed.json"
 DEDUP_REPORT_FILE = OUTPUT_DIR / "dedup_report.json"
@@ -123,6 +125,176 @@ def pick_epg(entries, epg_priority):
     groups.sort(key=lambda c: (c[1].casefold() in GENERIC_GROUPS, epg_priority.get(c[0], 99)))
     return {'tvg_id': ids[0][1] if ids else '', 'group_title': groups[0][1] if groups else '',
             'conflict': len({v for _, v in ids}) > 1}
+
+
+# --- preferenze playlist: gruppi canonici, filtri radio/regionali, ordine per gruppo ---
+
+GROUP_ORDER = ['Rai', 'Mediaset', 'Discovery', 'Sport', 'Cinema', 'Serie & TV', 'Intrattenimento',
+               'News', 'Documentari & Cultura', 'Ragazzi', 'Lifestyle & Shopping', 'Religione',
+               'Pluto TV', 'Internazionali', 'Rai 3 TGR', 'Musica & Radio', 'Altri canali']
+GROUP_ORDER_INDEX = {g: i for i, g in enumerate(GROUP_ORDER)}
+FALLBACK_GROUP = 'Altri canali'
+
+# sinonimi dei group-title delle sorgenti -> categoria canonica (chiavi gia' in sort_text)
+GROUP_MAP = {
+    'sport': 'Sport', 'sports': 'Sport', 'rakuten - sport': 'Sport',
+    'film': 'Cinema', 'movies': 'Cinema', 'classics': 'Cinema',
+    'adrenaline & sci-fi': 'Cinema', 'rakuten - film': 'Cinema',
+    'serie': 'Serie & TV', 'series': 'Serie & TV', 'rakuten - programmi tv': 'Serie & TV', 'bingeworthy': 'Serie & TV',
+    'comedy': 'Intrattenimento', 'daytime tv & games': 'Intrattenimento',
+    'entertainment': 'Intrattenimento', 'reality': 'Intrattenimento',
+    'rakuten - intrattenimento': 'Intrattenimento',
+    'news': 'News', 'notizie': 'News', 'rakuten - notizie': 'News', 'legislative': 'News',
+    'documentari': 'Documentari & Cultura', 'explore': 'Documentari & Cultura',
+    'documentary': 'Documentari & Cultura', 'culture': 'Documentari & Cultura',
+    'outdoor': 'Documentari & Cultura', 'travel': 'Documentari & Cultura',
+    'rakuten - documentari': 'Documentari & Cultura',
+    'food, home & culture': 'Lifestyle & Shopping', 'rakuten - lifestyle': 'Lifestyle & Shopping',
+    'lifestyle': 'Lifestyle & Shopping', 'cooking': 'Lifestyle & Shopping',
+    'rakuten - cucina': 'Lifestyle & Shopping', 'shop': 'Lifestyle & Shopping',
+    'bambini e ragazzi': 'Ragazzi', 'kids & family': 'Ragazzi', 'kids': 'Ragazzi',
+    'animation': 'Ragazzi', 'rakuten - bambini': 'Ragazzi',
+    'rai': 'Rai', 'mediaset': 'Mediaset', 'restart mediaset': 'Mediaset', 'discovery': 'Discovery',
+    'pluto': 'Pluto TV', 'religious': 'Religione', 'true crime': 'Serie & TV',
+    'estero': 'Internazionali', 'global': 'Internazionali', 'en espanol': 'Internazionali',
+    'radio': 'Musica & Radio', 'musica': 'Musica & Radio', 'music': 'Musica & Radio',
+    'rakuten - musica': 'Musica & Radio',
+    'italy': FALLBACK_GROUP, 'italia': FALLBACK_GROUP, 'undefined': FALLBACK_GROUP,
+    'general': FALLBACK_GROUP, 'altre tv': FALLBACK_GROUP, 'altro': FALLBACK_GROUP,
+    'dtv': FALLBACK_GROUP,
+}
+
+# override per nome (sort_text) su gruppi generici/sbagliati delle sorgenti
+GROUP_NAME_OVERRIDES = {
+    'la7 cinema': 'Cinema', 'k2': 'Ragazzi', 'frisbee': 'Ragazzi',
+    'rtv san marino': FALLBACK_GROUP, 'san marino rtv': FALLBACK_GROUP,
+}
+
+RADIO_GROUPS = {'radio', 'musica', 'music'}
+REGIONAL_GROUPS = {'regionali', 'sicilia'}
+LOCAL_GROUPS = {'italy', 'undefined', 'general'}
+
+# token radiofonici a inizio parola/token: i lookbehind evitano falsi positivi
+# (Telemontecarlo, "...turtles", "Billiards")
+RADIO_NAME_RES = tuple(re.compile(p) for p in (
+    r'(?<![a-z0-9])radio', r'(?<![a-z0-9])rtl\s*102', r'(?<![a-z0-9])deejay(?![a-z0-9])',
+    r'(?<![a-z0-9])rds(?![a-z0-9])', r'(?<![a-z0-9])r101(?![a-z0-9])',
+    r'(?<![a-z0-9])m2o(?![a-z0-9])', r'(?<![a-z0-9])montecarlo(?![a-z0-9])',
+    r'(?<![a-z0-9])zeta(?![a-z0-9])',
+))
+
+DEFAULT_PREFS = {'normalize_groups': False, 'sort_by_group': False, 'exclude_radio': False,
+                 'regional_mode': 'off', 'exceptions': ()}
+
+
+def load_playlist_preferences(path=PREFS_FILE):
+    prefs = dict(DEFAULT_PREFS)
+    if not path.exists():
+        return prefs
+    cfg = yaml.safe_load(path.read_text(encoding='utf-8')) or {}
+    groups, exclude = cfg.get('groups') or {}, cfg.get('exclude') or {}
+    prefs['normalize_groups'] = bool(groups.get('normalize', False))
+    prefs['sort_by_group'] = bool(groups.get('sort_by_group', False))
+    prefs['exclude_radio'] = bool(exclude.get('radio', False))
+    prefs['regional_mode'] = str(exclude.get('regional_mode') or 'off').strip().lower()
+    prefs['exceptions'] = tuple(sort_text(str(x)) for x in cfg.get('exceptions') or [])
+    return prefs
+
+
+def canonical_group(raw_group, name=''):
+    """Categoria canonica per la playlist; i gruppi sconosciuti sono conservati."""
+    sort_name = sort_text(name or '')
+    if sort_name.startswith('rai 3 tgr'):
+        return 'Rai 3 TGR'
+    if sort_name in GROUP_NAME_OVERRIDES:
+        return GROUP_NAME_OVERRIDES[sort_name]
+    if sort_name.startswith('sportitalia'):
+        return 'Sport'
+    raw = (raw_group or '').strip()
+    if not raw:
+        return FALLBACK_GROUP
+    mapped = []
+    for segment in raw.split(';'):
+        key = sort_text(segment.strip())
+        if key in GROUP_MAP:
+            mapped.append(GROUP_MAP[key])
+    if 'Serie & TV' in mapped:
+        return 'Serie & TV'
+    if 'Religione' in mapped:
+        return 'Religione'
+    if mapped:
+        return mapped[0]
+    return raw
+
+
+def all_source_groups(entries):
+    """Tutti i group-title dichiarati dalle sorgenti per un canale (forma sort_text)."""
+    groups = set()
+    for e in entries:
+        if e.get('group_title'):
+            groups.add(sort_text(e['group_title']))
+        groups.update(sort_text(g) for g in (e.get('groups') or {}).values() if g)
+    return groups
+
+
+# canali internazionali in Italiano nei gruppi generici: non sono TV locali
+REGIONAL_KEEP_PREFIXES = ('rai italia', 'euronews')
+
+
+def is_radio_group(group):
+    return group.rsplit(' - ', 1)[-1] in RADIO_GROUPS
+
+
+def exclusion_reason(item, entries, prefs):
+    """Motivo di esclusione ('regional'/'radio') o None, secondo config/playlist_preferences.yaml."""
+    groups = all_source_groups(entries)
+    mode = prefs.get('regional_mode', 'off')
+    if mode in ('official', 'groups', 'local'):
+        if item.get('scope') not in (None, 'national'):
+            return 'regional'
+        if mode in ('groups', 'local') and groups & REGIONAL_GROUPS:
+            return 'regional'
+        if mode == 'local' and item.get('lcn') is None and groups & LOCAL_GROUPS \
+                and not sort_text(item.get('name', '')).startswith(REGIONAL_KEEP_PREFIXES):
+            return 'regional'
+    if prefs.get('exclude_radio'):
+        if sort_text(item.get('name', '')) not in prefs.get('exceptions', ()):
+            if any(is_radio_group(g) for g in groups):
+                return 'radio'
+            text = ' ' + sort_text(f"{item.get('name', '')} {item.get('tvg_id', '')}") + ' '
+            if any(rx.search(text) for rx in RADIO_NAME_RES):
+                return 'radio'
+    return None
+
+
+def group_sort_key(item):
+    return (GROUP_ORDER_INDEX.get(item.get('group_title', ''), len(GROUP_ORDER) - 1),
+            item.get('lcn') is None, item.get('lcn') or 0,
+            sort_text(item.get('name', '')), item.get('channel', ''))
+
+
+def apply_preferences(final, channels, epg_priority, prefs):
+    """Assegna tvg-id/gruppo canonico, applica i filtri configurati e ordina per gruppo.
+
+    Ritorna (canali tenuti, report degli esclusi con motivo)."""
+    kept, excluded = [], []
+    for item in final:
+        entries = [e for key in item.get('members', [item['channel']]) for e in channels[key]]
+        epg = pick_epg(entries, epg_priority)
+        item['tvg_id'] = epg['tvg_id']
+        raw_group = epg['group_title']
+        item['group_title'] = canonical_group(raw_group, item.get('name', '')) \
+            if prefs.get('normalize_groups') else raw_group
+        reason = exclusion_reason(item, entries, prefs)
+        if reason:
+            excluded.append({'name': item.get('name', ''), 'channel': item.get('channel', ''),
+                             'lcn': item.get('lcn'), 'scope': item.get('scope'),
+                             'group_title': raw_group, 'reason': reason})
+        else:
+            kept.append(item)
+    if prefs.get('sort_by_group'):
+        kept.sort(key=group_sort_key)
+    return kept, excluded
 
 
 def set_streams(item, streams):
@@ -287,6 +459,18 @@ def main():
     from cleanup import finalize
     merges = json.loads(MERGES_FILE.read_text(encoding='utf-8')) if MERGES_FILE.exists() else {}
     final, cleanup_report = finalize(final, channels, logo_priority, overrides, merges)
+    # gruppi canonici, filtri radio/regionali e ordine per gruppo (config/playlist_preferences.yaml):
+    # prima della Quality Selection, cosi' i canali esclusi non vengono misurati
+    prefs = load_playlist_preferences()
+    epg_priority = {s['name']: s.get('epg_priority', 99) for s in sources}
+    final, excluded = apply_preferences(final, channels, epg_priority, prefs)
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    EXCLUDED_FILE.write_text(json.dumps(
+        {'total': len(excluded), 'by_reason': dict(Counter(e['reason'] for e in excluded)),
+         'excluded': excluded}, indent=2, ensure_ascii=False), encoding='utf-8')
+    if excluded:
+        print(f"Preferenze playlist: esclusi {len(excluded)} canali "
+              f"({dict(Counter(e['reason'] for e in excluded))}), restano {len(final)}")
     quality_report = None
     if os.environ.get('QUALITY_CHECK', '1') != '0':
         import quality
@@ -294,10 +478,6 @@ def main():
         (OUTPUT_DIR / 'quality_report.json').write_text(
             json.dumps(quality_report, indent=2, ensure_ascii=False), encoding='utf-8')
         print(f"Quality check: {quality_report['summary']}")
-    epg_priority = {s['name']: s.get('epg_priority', 99) for s in sources}
-    for item in final:
-        epg = pick_epg([e for key in item['members'] for e in channels[key]], epg_priority)
-        item['tvg_id'], item['group_title'] = epg['tvg_id'], epg['group_title']
     epg_urls = []
     if EPG_FILE.exists():
         epg_urls = json.loads(EPG_FILE.read_text(encoding='utf-8')).get('_all', [])
@@ -319,6 +499,8 @@ def main():
     DEDUP_REPORT_FILE.write_text(json.dumps({
         'before': before,
         'after': {'total': len(final), 'numbered': len(numbered)},
+        'excluded_by_preferences': {'total': len(excluded),
+                                    'by_reason': dict(Counter(e['reason'] for e in excluded))},
         'plain_removed_as_numbered': cleanup_report['plain_removed_as_numbered'],
         'plain_folded_into_numbered': cleanup_report['plain_folded_into_numbered'],
         'plain_merged': cleanup_report['plain_merged'],
