@@ -75,6 +75,7 @@ jobs:
             output/quality_report.json
             output/quality_cache.json
             output/epg_report.json
+            output/excluded_channels.json
 
       - name: Commit official LCN table and playlist
         if: ${{ !cancelled() }}
