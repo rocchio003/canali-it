@@ -4,7 +4,7 @@ https://r.eu.cdn-redge.media/livehls/oeu/mt/live/rai_uno/live.livx/playlist.m3u8
 #EXTINF:-1 tvg-id="Rai.2.HD..102.it" tvg-chno="2" tvg-name="Rai 2" tvg-logo="https://raw.githubusercontent.com/xN1ckuz/OpenIPTVItaly/refs/heads/main/Logos/2-rai2.png" group-title="Rai",Rai 2
 https://d3k8wzt41aflvx.cloudfront.net/RAI2/Live.m3u8
 #EXTINF:-1 tvg-id="Rai.3.HD..103.it" tvg-chno="3" tvg-name="Rai 3" tvg-logo="https://raw.githubusercontent.com/xN1ckuz/OpenIPTVItaly/refs/heads/main/Logos/3-rai3.png" group-title="Rai",Rai 3
-https://d3k8wzt41aflvx.cloudfront.net/RAI3/Live.m3u8
+https://r.eu.cdn-redge.media/livehls/oeu/mt/live/rai_tre/live.livx/playlist.m3u8
 #EXTINF:-1 tvg-id="Rai.4..5021.it" tvg-chno="21" tvg-name="Rai 4" tvg-logo="https://raw.githubusercontent.com/xN1ckuz/OpenIPTVItaly/refs/heads/main/Logos/21-rai4.png" group-title="Rai",Rai 4
 http://team-tv.co:81/rai4/index.m3u8
 #EXTINF:-1 tvg-id="Rai.5..5023.it" tvg-chno="23" tvg-name="Rai 5" tvg-logo="https://raw.githubusercontent.com/xN1ckuz/OpenIPTVItaly/refs/heads/main/Logos/23-rai5.png" group-title="Rai",Rai 5
@@ -130,7 +130,7 @@ https://amg16146-wbdi-amg16146c4-samsung-it-1837.playouts.now.amagi.tv/playlist/
 #EXTINF:-1 tvg-id="RAI.Sport...227.it" tvg-chno="58" tvg-name="Rai Sport" tvg-logo="https://raw.githubusercontent.com/xN1ckuz/OpenIPTVItaly/refs/heads/main/Logos/58-raisport.png" group-title="Sport",Rai Sport
 http://edge02.cdn.omxx.net/live/it/it/unit/rai-sport/index.m3u8
 #EXTINF:-1 tvg-id="Sportitalia.it" tvg-chno="60" tvg-name="SportItalia" tvg-logo="https://raw.githubusercontent.com/xN1ckuz/OpenIPTVItaly/refs/heads/main/Logos/60-sportitalia.png" group-title="Sport",SportItalia
-https://amg01370-italiansportcom-sportitalia-rakuten-3hmdb.amagi.tv/hls/amagi_hls_data_rakutenAA-sportitalia-rakuten/CDN/master.m3u8
+https://sportsitalia-samsungitaly.amagi.tv/playlist1080p.m3u8
 #EXTINF:-1 tvg-id="SuperTennis.HD.it" tvg-chno="64" tvg-name="Supertennis" tvg-logo="https://raw.githubusercontent.com/xN1ckuz/OpenIPTVItaly/refs/heads/main/Logos/64-supertennis.png" group-title="Sport",Supertennis
 https://live-embed.supertennix.hiway.media/restreamer/supertennix_client/gpu-a-c0-16/restreamer/outgest/aa3673f1-e178-44a9-a947-ef41db73211a/manifest.m3u8
 #EXTINF:-1 tvg-id="" tvg-chno="151" tvg-name="EQUtv" tvg-logo="https://i.imgur.com/qGwFGQ4.png" group-title="Sport",EQUtv
@@ -485,9 +485,9 @@ https://romance-rakuten-tv-it.fast.rakuten.tv/v1/manifest/0547f18649bd788bec7b67
 http://109.169.87.42:8080/stream/26/index.m3u8
 #EXTINF:-1 tvg-id="" tvg-chno="" tvg-name="Sky Cinema Collection" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Sky_Cinema_Collection_-_Logo_2021.svg/960px-Sky_Cinema_Collection_-_Logo_2021.svg.png" group-title="Cinema",Sky Cinema Collection
 http://109.169.87.42:8080/stream/18/index.m3u8
-#EXTINF:-1 tvg-id="" tvg-chno="" tvg-name="Sky Cinema Comedy" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Sky_Cinema_Comedy_-_Logo_2021.svg/960px-Sky_Cinema_Comedy_-_Logo_2021.svg.png" group-title="Cinema",Sky Cinema Comedy
+#EXTINF:-1 tvg-id="" tvg-chno="" tvg-name="Sky Cinema Comedy" tvg-logo="https://upload.wikimedia.org/wikipedia/en/c/cc/Sky_Cinema_Comedy_-_2021_logo.svg" group-title="Cinema",Sky Cinema Comedy
 http://edge02.cdn.omxx.net/live/it/it/unit/sky-cinema-comedy/index.m3u8
-#EXTINF:-1 tvg-id="" tvg-chno="" tvg-name="Sky Cinema Drama" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Sky_Cinema_Drama_-_Logo_2021.svg/960px-Sky_Cinema_Drama_-_Logo_2021.svg.png" group-title="Cinema",Sky Cinema Drama
+#EXTINF:-1 tvg-id="" tvg-chno="" tvg-name="Sky Cinema Drama" tvg-logo="https://upload.wikimedia.org/wikipedia/en/1/14/Sky_Cinema_Drama_-_2021_logo.svg" group-title="Cinema",Sky Cinema Drama
 http://edge02.cdn.omxx.net/live/it/it/unit/sky-cinema-drama/index.m3u8
 #EXTINF:-1 tvg-id="" tvg-chno="" tvg-name="Sky Cinema Due" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Sky_Cinema_Due_-_Logo_2021.svg/960px-Sky_Cinema_Due_-_Logo_2021.svg.png" group-title="Cinema",Sky Cinema Due
 http://109.169.87.42:8080/stream/10/index.m3u8
@@ -1280,7 +1280,7 @@ https://5f11919dca3bd.streamlock.net/marcopolotravel/_definst_/marcopolotravel/p
 #EXTINF:-1 tvg-id="" tvg-chno="563" tvg-name="Canale 63" tvg-logo="https://raw.githubusercontent.com/xN1ckuz/OpenIPTVItaly/refs/heads/main/Logos/63-cs24.png" group-title="Altri canali",Canale 63
 https://ilsole24ore-radiovisual.akamaized.net/hls/live/2035302/persidera/master-3500.m3u8
 #EXTINF:-1 tvg-id="SuperSix.it" tvg-chno="833" tvg-name="Super Six" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/0/0a/SuperSix_TV_Logo.png" group-title="Altri canali",Super Six
-https://5f22d76e220e1.streamlock.net/supersixnew/supersixnew/playlist.m3u8
+https://5db313b643fd8.streamlock.net/SUPERSIXLombardia/SUPERSIXLombardia/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-chno="" tvg-name="3BMeteo" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/IT500008CB_20250408T021431SQUARE.png" group-title="Altri canali",3BMeteo
 https://jmp2.uk/stvp-IT500008CB
 #EXTINF:-1 tvg-id="ITBA33000374G" tvg-chno="" tvg-name="5-Minuti Creativi" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/ITBA33000374G_20230208T013146SQUARE.png_20230208013147.png" group-title="Altri canali",5-Minuti Creativi
