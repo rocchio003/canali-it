@@ -23,13 +23,19 @@ https://raievent10-elem-live.akamaized.net/hls/live/619189/raievent10/raievent10
 https://raigeneric5-live.akamaized.net/hls/live/619177/raigeneric5/raigeneric5/generic5_2400/chunklist.m3u8
 #EXTINF:-1 tvg-id="" tvg-chno="" tvg-name="Italiana HbbTV raiway" tvg-logo="" group-title="Rai",Italiana HbbTV raiway
 https://raiscuola1-push.cdn.netrw.it/rai/dash/live/raiscuola/manifest.mpd
+#EXTINF:-1 tvg-id="" tvg-chno="" tvg-name="Rai event 1*" tvg-logo="" group-title="Rai",Rai event 1*
+https://raievent1-live.akamaized.net/hls/live/619178/raievent1/raievent1/raievent1_2400/chunklist.m3u8
+#EXTINF:-1 tvg-id="" tvg-chno="" tvg-name="Rai event 3*" tvg-logo="" group-title="Rai",Rai event 3*
+https://raievent3-dash-live.akamaized.net/dash/live/663998/raievent3/manifest.mpd
+#EXTINF:-1 tvg-id="" tvg-chno="" tvg-name="Rai event 4*" tvg-logo="" group-title="Rai",Rai event 4*
+https://raievent4-live.akamaized.net/hls/live/619181/raievent4/raievent4/raievent4_2400/chunklist.m3u8
 #EXTINF:-1 tvg-id="" tvg-chno="" tvg-name="Rai generico" tvg-logo="" group-title="Rai",Rai generico
 https://8e7439fdb1694c8da3a0fd63e4dda518.msvdn.net/raigeneric1/hls/playlist_mo.m3u8
-#EXTINF:-1 tvg-id="" tvg-chno="" tvg-name="rai gulp HbbTV ak" tvg-logo="" group-title="Rai",rai gulp HbbTV ak
+#EXTINF:-1 tvg-id="" tvg-chno="" tvg-name="Rai gulp HbbTV akamai" tvg-logo="" group-title="Rai",Rai gulp HbbTV akamai
 https://raigulp1-dash-live.akamaized.net/dash/live/663985/raigulp1/manifest.mpd
-#EXTINF:-1 tvg-id="" tvg-chno="" tvg-name="rai movie HbbTV akamai" tvg-logo="" group-title="Rai",rai movie HbbTV akamai
+#EXTINF:-1 tvg-id="" tvg-chno="" tvg-name="Rai movie HbbTV akamai" tvg-logo="" group-title="Rai",Rai movie HbbTV akamai
 https://raimovie1-dash-live.akamaized.net/dash/live/663983/raimovie1/manifest.mpd
-#EXTINF:-1 tvg-id="" tvg-chno="" tvg-name="rai premium 720p raiway" tvg-logo="" group-title="Rai",rai premium 720p raiway
+#EXTINF:-1 tvg-id="" tvg-chno="" tvg-name="Rai Premium 720p raiway" tvg-logo="" group-title="Rai",Rai Premium 720p raiway
 https://raipremium1-push.cdn.netrw.it/rai/dash/live/raipremium/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-chno="" tvg-name="Rai test1" tvg-logo="" group-title="Rai",Rai test1
 https://8e7439fdb1694c8da3a0fd63e4dda518.msvdn.net/test1/hls/playlist_mo.m3u8
@@ -42,13 +48,15 @@ https://8e7439fdb1694c8da3a0fd63e4dda518.msvdn.net/raiplay2/hls/playlist_mo.m3u8
 #EXTINF:-1 tvg-id="" tvg-chno="" tvg-name="RaiPlay 3 (eventi)" tvg-logo="" group-title="Rai",RaiPlay 3 (eventi)
 https://8e7439fdb1694c8da3a0fd63e4dda518.msvdn.net/raiplay3/hls/playlist_mo.m3u8
 #EXTINF:-1 tvg-id="" tvg-chno="" tvg-name="RaiPlaySport 1" tvg-logo="https://raw.githubusercontent.com/xN1ckuz/OpenIPTVItaly/refs/heads/main/Logos/406-raiplaysport1.png" group-title="Rai",RaiPlaySport 1
-https://raievent1-live.akamaized.net/hls/live/619178/raievent1/raievent1/raievent1_2400/chunklist.m3u8
+https://raiplaysportuno1-push.cdn.netrw.it/rai/dash/live/raiplaysport1/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-chno="" tvg-name="RaiPlaySport 2" tvg-logo="https://www.raiplay.it/dl/img/2024/04/30/1714492217998_Canale%20non-optimized3x.png" group-title="Rai",RaiPlaySport 2
-https://raievent4-live.akamaized.net/hls/live/619181/raievent4/raievent4/raievent4_2400/chunklist.m3u8
+https://raiplaysportdue1-push.cdn.netrw.it/rai/dash/live/raiplaysport2/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-chno="" tvg-name="RaiPlaySport 3" tvg-logo="https://www.raiplay.it/dl/img/2024/04/30/1714492239159_Canale3x.png" group-title="Rai",RaiPlaySport 3
-https://raievent3-dash-live.akamaized.net/dash/live/663998/raievent3/manifest.mpd
+https://raiplaysporttre1-push.cdn.netrw.it/rai/dash/live/raiplaysport3/manifest.mpd
 #EXTINF:-1 tvg-id="IT700005C9" tvg-chno="" tvg-name="Studio Uno" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/IT700005C9_20261013T054248SQUARE.png" group-title="Rai",Studio Uno
 https://sis-global.prod.samsungtv.plus/v1/tvpprd/sc-js3yow7yn117l.m3u8
+#EXTINF:-1 tvg-id="IT4000061Q" tvg-chno="" tvg-name="Un medico in famiglia" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/IT4000061Q_20260528T053725SQUARE.png" group-title="Rai",Un medico in famiglia
+https://dtnuccdmolce1.cloudfront.net/master.m3u8
 #EXTINF:-1 tvg-id="Rete.4.it" tvg-chno="4" tvg-name="Rete 4" tvg-logo="https://raw.githubusercontent.com/xN1ckuz/OpenIPTVItaly/refs/heads/main/Logos/4-rete4hd.png" group-title="Mediaset",Rete 4
 https://r.eu.cdn-redge.media/livehls/oeu/mt/live/rete_4/live.livx/playlist.m3u8
 #EXTINF:-1 tvg-id="Canale.5.it" tvg-chno="5" tvg-name="Canale 5" tvg-logo="https://raw.githubusercontent.com/xN1ckuz/OpenIPTVItaly/refs/heads/main/Logos/5-canale5hd.png" group-title="Mediaset",Canale 5
@@ -130,7 +138,7 @@ https://amg16146-wbdi-amg16146c4-samsung-it-1837.playouts.now.amagi.tv/playlist/
 #EXTINF:-1 tvg-id="RAI.Sport...227.it" tvg-chno="58" tvg-name="Rai Sport" tvg-logo="https://raw.githubusercontent.com/xN1ckuz/OpenIPTVItaly/refs/heads/main/Logos/58-raisport.png" group-title="Sport",Rai Sport
 https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=358025&output=7&forceUserAgent=raiplayappletv
 #EXTINF:-1 tvg-id="Sportitalia.it" tvg-chno="60" tvg-name="SportItalia" tvg-logo="https://raw.githubusercontent.com/xN1ckuz/OpenIPTVItaly/refs/heads/main/Logos/60-sportitalia.png" group-title="Sport",SportItalia
-https://distribution.sportitalialive.it/sportitalia/sihd_abr2/playlist.m3u8
+https://sportsitalia-samsungitaly.amagi.tv/playlist1080p.m3u8
 #EXTINF:-1 tvg-id="SuperTennis.HD.it" tvg-chno="64" tvg-name="Supertennis" tvg-logo="https://raw.githubusercontent.com/xN1ckuz/OpenIPTVItaly/refs/heads/main/Logos/64-supertennis.png" group-title="Sport",Supertennis
 https://live-embed.supertennix.hiway.media/restreamer/supertennix_client/gpu-a-c0-16/restreamer/outgest/aa3673f1-e178-44a9-a947-ef41db73211a/manifest.m3u8
 #EXTINF:-1 tvg-id="" tvg-chno="151" tvg-name="EQUtv" tvg-logo="https://i.imgur.com/qGwFGQ4.png" group-title="Sport",EQUtv
@@ -330,7 +338,7 @@ https://d29h829bjuxghm.cloudfront.net/hls/master.m3u8?ads.xumo_channelId=9999221
 #EXTINF:-1 tvg-id="RakutenFullMoon.it" tvg-chno="" tvg-name="Adrenaline Movies" tvg-logo="https://provider-static.plex.tv/epg/cms/production/7092bd24-aff4-4271-80d0-46b691c803d1/AM_PLEX1.png" group-title="Cinema",Adrenaline Movies
 https://2967edc6.wurl.com/4300.m3u8
 #EXTINF:-1 tvg-id="" tvg-chno="" tvg-name="Alberto Sordi & Co" tvg-logo="https://images-2.rakuten.tv/storage/global-live-channel/translation/artwork/af5b2049-8284-4621-8a7f-95d10a1cbc45.jpeg" group-title="Cinema",Alberto Sordi & Co
-https://a862f5d2.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWl0X1Jpc2F0ZWFsbGl0YWxpYW5hLTFfSExT/playlist.m3u8
+https://2f779aa8.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmxheHhUVi1ldV9SaXNhdGVhbGxpdGFsaWFuYS0xX0hMUw/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-chno="" tvg-name="Alta Tensione" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/ITBC1100001G5_20221109T010605SQUARE.png_20221109010606.png" group-title="Cinema",Alta Tensione
 https://chili-chili-alta-tensione-1-it.xiaomi.wurl.tv/4300.m3u8
 #EXTINF:-1 tvg-id="" tvg-chno="" tvg-name="Azione - Rakuten TV" tvg-logo="https://images-2.rakuten.tv/storage/global-live-channel/translation/artwork/f4795c00-5b72-45db-a2df-fc35cbe7f97a.jpeg" group-title="Cinema",Azione - Rakuten TV
@@ -364,7 +372,7 @@ https://9466b388.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdX
 #EXTINF:-1 tvg-id="RakutenLeViteDegliAltri.it" tvg-chno="" tvg-name="Cine Thriller" tvg-logo="https://images.pluto.tv/channels/653660b4295b840008a70ba3/colorLogoPNG_1749022092472.png" group-title="Cinema",Cine Thriller
 https://amg02512-nexodigital-amg02512c2-samsung-it-765.playouts.now.amagi.tv/playlist/amg02512-nexodigital-levitedeglialtri-samsungit/playlist.m3u8
 #EXTINF:-1 tvg-id="RakutenBizzarroMovies.it" tvg-chno="" tvg-name="CineAliens" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/ITBA3300024IU_20251013T054509SQUARE.png" group-title="Cinema",CineAliens
-https://f949e295.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWl0X0JpenphcnJvTW92aWVzLTFfSExT/playlist.m3u8
+https://2f779aa8.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmxheHhUVi1ldV9SaXNhdGVhbGxpdGFsaWFuYS0xX0hMUw/playlist.m3u8
 #EXTINF:-1 tvg-id="ITBA33000238E" tvg-chno="" tvg-name="Cinema Italiano" tvg-logo="https://provider-static.plex.tv/epg/cms/production/36d0db58-c778-4482-9f32-2b6a378e013a/CI_PLEX1_1500________1000.png" group-title="Cinema",Cinema Italiano
 https://c4d2cd4a.wurl.com/4300.m3u8
 #EXTINF:-1 tvg-id="ITBD1400003D0" tvg-chno="" tvg-name="Cinemadame" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/ITBD1400003D0_20250307T152334SQUARE.png" group-title="Cinema",Cinemadame
@@ -397,14 +405,12 @@ https://sci-fi-rakuten-tv-it.fast.rakuten.tv/v1/master/0547f18649bd788bec7b67b74
 https://epg.provider.plex.tv/library/parts/6430a9dcfc3be594776d55f4-635195e9ccee3e1547a8831a.m3u8?includeAllStreams=1&X-Plex-Product=Plex+Mediaverse&X-Plex-Token=ReeL7vsBisvCW9xebomo
 #EXTINF:-1 tvg-id="ITBC4700004EQ" tvg-chno="" tvg-name="Film Al Femminile - Wedo Movies" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/ITBC4700004EQ_20230208T013150SQUARE.png_20230208013150.png" group-title="Cinema",Film Al Femminile - Wedo Movies
 https://amg00735-videosolutionsa-wedomoviesit-ono-c0mvz.amagi.tv/playlist/amg00735-videosolutionsa-wedomoviesit-ono/playlist.m3u8
-#EXTINF:-1 tvg-id="699d87093d5dba980705cca8" tvg-chno="" tvg-name="Film Ancora Più Romantici" tvg-logo="https://images.pluto.tv/channels/699d87093d5dba980705cca8/colorLogoPNG_1777274173528.png" group-title="Cinema",Film Ancora Più Romantici
-https://jmp2.uk/plu-699d87093d5dba980705cca8.m3u8
 #EXTINF:-1 tvg-id="" tvg-chno="" tvg-name="Film Asiatici - Rakuten TV" tvg-logo="https://images-0.rakuten.tv/storage/global-live-channel/translation/artwork/075dd5c5-f487-4d03-bbaa-5e7f0bea9490.jpeg" group-title="Cinema",Film Asiatici - Rakuten TV
 https://asian-cinema-rakuten-tv-it.fast.rakuten.tv/v1/master/0547f18649bd788bec7b67b746e47670f558b6b2/production-LiveChannel-6431/master.m3u8
 #EXTINF:-1 tvg-id="PlutoTvFilmAzione.it" tvg-chno="" tvg-name="Film Azione" tvg-logo="https://images.pluto.tv/channels/608aa20a2e7f270007c4878d/colorLogoPNG.png" group-title="Cinema",Film Azione
 https://jmp2.uk/plu-608aa20a2e7f270007c4878d.m3u8
 #EXTINF:-1 tvg-id="" tvg-chno="" tvg-name="Film Christmas Time" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/ITBD3200001VR_20251111T011340SQUARE.png" group-title="Cinema",Film Christmas Time
-https://amg02512-nexodigital-amg02512c3-samsung-it-766.playouts.now.amagi.tv/playlist/amg02512-nexodigital-cinemaexcelsior-samsungit/playlist.m3u8?ads.did=%&ads.dnt=%&ads.app_domain=%&ads.app_name=%&ads.tc_string=%&ads.coppa=0&ads.ifa_type=%&ads.url=%
+https://amg02512-nexodigital-amg02512c3-samsung-it-766.playouts.now.amagi.tv/playlist/amg02512-nexodigital-cinemaexcelsior-samsungit/playlist.m3u8
 #EXTINF:-1 tvg-id="PlutoTvFilmCommedia.it" tvg-chno="" tvg-name="Film commedia" tvg-logo="https://images.pluto.tv/channels/608aa512d67fd900072323db/colorLogoPNG.png" group-title="Cinema",Film commedia
 https://jmp2.uk/plu-608aa512d67fd900072323db.m3u8
 #EXTINF:-1 tvg-id="RakutenActionItRakutenTv.it" tvg-chno="" tvg-name="Film d'azione - Rakuten TV" tvg-logo="https://cdn.jsdelivr.net/gh/SuperFranky84/IPTV-Italia/logos/rakutenazione.png" group-title="Cinema",Film d'azione - Rakuten TV
@@ -484,9 +490,11 @@ https://chili-chilibuonumore-1-it.xiaomi.wurl.tv/4300.m3u8
 #EXTINF:-1 tvg-id="" tvg-chno="" tvg-name="Sony One Film divertenti" tvg-logo="https://provider-static.plex.tv/epg/cms/production/3c52cf87-78fc-4e54-9033-85658066b286/IT_FAST_Plex_ComedyHits_logo_dark.png" group-title="Cinema",Sony One Film divertenti
 https://d2lsjs0kluheol.cloudfront.net/playlist_1.m3u8
 #EXTINF:-1 tvg-id="" tvg-chno="" tvg-name="Sony One Film d’azione" tvg-logo="https://provider-static.plex.tv/epg/cms/production/fbeb9d90-1aa5-4bec-85fa-96da3d46e68b/IT_FAST_Plex_ActionHits_logo_dark.png" group-title="Cinema",Sony One Film d’azione
-https://d1avfx1nmjmkde.cloudfront.net/playlist_1.m3u8
+https://a28a692c016c4af79ab371df5054a0be.mediatailor.us-west-2.amazonaws.com/v1/master/ba62fe743df0fe93366eba3a257d792884136c7f/LINEAR-823-IT-SONYONEFILMDAZIONE-LG_IT/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-chno="" tvg-name="Sony One | Popolari" tvg-logo="https://provider-static.plex.tv/epg/cms/production/a287c3a1-77af-4e65-baac-6d4613e00d35/IT_FAST_Plex_Faves_logo_dark.png" group-title="Cinema",Sony One | Popolari
 https://epg.provider.plex.tv/library/parts/6430a9dcfc3be594776d55f4-69222f875cbe620c1f9b6bc3.m3u8?includeAllStreams=1&X-Plex-Product=Plex+Mediaverse&X-Plex-Token=ReeL7vsBisvCW9xebomo
+#EXTINF:-1 tvg-id="IT4600001JQ" tvg-chno="" tvg-name="Storie" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/IT4600001JQ_20261210T170412SQUARE.png" group-title="Cinema",Storie
+https://fast-channels-network-soaplatino-1-it.xiaomi.wurl.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="PlutoTheAsylum.it" tvg-chno="" tvg-name="The Asylum" tvg-logo="https://images.pluto.tv/channels/62e8d5369e48940007fc1dc1/colorLogoPNG.png" group-title="Cinema",The Asylum
 https://jmp2.uk/plu-62e8d5369e48940007fc1dc1.m3u8
 #EXTINF:-1 tvg-id="" tvg-chno="" tvg-name="The Carol Burnett Show" tvg-logo="https://provider-static.plex.tv/epg/images/ott_channels/logos/carolburnett_logo_dark.png" group-title="Cinema",The Carol Burnett Show
@@ -501,6 +509,8 @@ https://chili-chilivelvet-1-it.xiaomi.wurl.tv/4300.m3u8
 https://epg.provider.plex.tv/library/parts/6430a9dcfc3be594776d55f4-621671d05abdd3d5556a1baf.m3u8?includeAllStreams=1&X-Plex-Product=Plex+Mediaverse&X-Plex-Token=ReeL7vsBisvCW9xebomo
 #EXTINF:-1 tvg-id="" tvg-chno="" tvg-name="wedo movies" tvg-logo="https://provider-static.plex.tv/epg/cms/production/dc3b6251-6b8d-4504-9068-da2ed23cf14e/wedo-movies_1500x1000_white.png" group-title="Cinema",wedo movies
 https://epg.provider.plex.tv/library/parts/6430a9dcfc3be594776d55f4-642d68bc6769f374be05fb4e.m3u8?includeAllStreams=1&X-Plex-Product=Plex+Mediaverse&X-Plex-Token=ReeL7vsBisvCW9xebomo
+#EXTINF:-1 tvg-id="" tvg-chno="" tvg-name="WeShort" tvg-logo="https://imgs2.teyuto.tv/upload/o_webp/https://storage.teyuto.tv/logo-company/d7228yNOiKZuzaZchkgT1615900462-lc.jpg" group-title="Cinema",WeShort
+https://streams2.sofast.tv/ptnr-whaletv/title-WESHORT-ENG_WHALETV/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/92c12188-2f72-4f38-8457-b1b914d7075a/manifest.m3u8
 #EXTINF:-1 tvg-id="PlutoTvWestern.it" tvg-chno="" tvg-name="Western" tvg-logo="https://images.pluto.tv/channels/62e7fb67478a5b0007e6c50c/colorLogoPNG_1732029652283.png" group-title="Cinema",Western
 https://jmp2.uk/plu-62e7fb67478a5b0007e6c50c.m3u8
 #EXTINF:-1 tvg-id="WesternTime.it" tvg-chno="" tvg-name="Western Time" tvg-logo="https://cdn.jsdelivr.net/gh/SuperFranky84/IPTV-Italia/logos/nexowestern.png" group-title="Cinema",Western Time
@@ -605,8 +615,6 @@ https://183.giatvcdn.com/giatvplayout7/giatv-211227/playlist.m3u8
 https://amg00793-amg00793c12-samsung-it-4051.playouts.now.amagi.tv/playlist/amg00793-bbcstudios-topgearitalysamsungit-samsungit/playlist.m3u8
 #EXTINF:-1 tvg-id="ITBD1000006RD" tvg-chno="" tvg-name="True Crime" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/ITBD1000006RD_20250624T021752SQUARE.png" group-title="Serie & TV",True Crime
 https://ixmediasrl-seriallycrime-1-it.xiaomi.wurl.tv/4300.m3u8
-#EXTINF:-1 tvg-id="IT4000061Q" tvg-chno="" tvg-name="Un medico in famiglia" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/IT4000061Q_20260528T053725SQUARE.png" group-title="Serie & TV",Un medico in famiglia
-https://dtnuccdmolce1.cloudfront.net/master.m3u8
 #EXTINF:-1 tvg-id="" tvg-chno="" tvg-name="Vita da Strega" tvg-logo="https://provider-static.plex.tv/epg/cms/production/6d2596e4-31e2-422b-bb61-dc27db436b39/IT_FAST_Plex_Bewitched_logo_dark.png" group-title="Serie & TV",Vita da Strega
 https://d2f01y6xj9g6n4.cloudfront.net/playlist_1.m3u8
 #EXTINF:-1 tvg-id="" tvg-chno="" tvg-name="Xena warrior princess" tvg-logo="https://image.xumo.com/v1/channels/channel/99992605/600x200.png?type=white_cropped" group-title="Serie & TV",Xena warrior princess
@@ -649,8 +657,6 @@ https://epg.provider.plex.tv/library/parts/6430a9dcfc3be594776d55f4-64704954e536
 https://epg.provider.plex.tv/library/parts/6430a9dcfc3be594776d55f4-69bb1f002028859eafc637e1.m3u8?includeAllStreams=1&X-Plex-Product=Plex+Mediaverse&X-Plex-Token=ReeL7vsBisvCW9xebomo
 #EXTINF:-1 tvg-id="" tvg-chno="" tvg-name="Made In Hollywood" tvg-logo="https://provider-static.plex.tv/epg/cms/production/cd2f9be3-7222-4b75-9653-1c9a988258dc/WHITE_LOGO_Made_Mona_Lapides.png" group-title="Intrattenimento",Made In Hollywood
 https://epg.provider.plex.tv/library/parts/6430a9dcfc3be594776d55f4-60db63d29ec966002c9ea6f0.m3u8?includeAllStreams=1&X-Plex-Product=Plex+Mediaverse&X-Plex-Token=ReeL7vsBisvCW9xebomo
-#EXTINF:-1 tvg-id="" tvg-chno="" tvg-name="MTV" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/MTV_2021_%28brand_version%29.svg/960px-MTV_2021_%28brand_version%29.svg.png" group-title="Intrattenimento",MTV
-https://ranapkz.site/RANAPKX73/MAXCDN9/play.php?id=177622
 #EXTINF:-1 tvg-id="" tvg-chno="" tvg-name="Mythical 24/7" tvg-logo="https://provider-static.plex.tv/epg/cms/production/cbce9562-c7a6-460c-9d07-02ab8724bbc5/Light_Logo__Mythical_24_7_1500x1000.png" group-title="Intrattenimento",Mythical 24/7
 https://epg.provider.plex.tv/library/parts/6430a9dcfc3be594776d55f4-650b5bb3f4b2d9579946a500.m3u8?includeAllStreams=1&X-Plex-Product=Plex+Mediaverse&X-Plex-Token=ReeL7vsBisvCW9xebomo
 #EXTINF:-1 tvg-id="" tvg-chno="" tvg-name="Nosey" tvg-logo="https://provider-static.plex.tv/epg/cms/production/881d4e9f-10ec-4ca8-9309-17cc1126b768/nosey_green.png" group-title="Intrattenimento",Nosey
@@ -678,7 +684,7 @@ https://d3k8wzt41aflvx.cloudfront.net/RAINEWS24/Live.m3u8
 #EXTINF:-1 tvg-id="Sky.TG24.it" tvg-chno="50" tvg-name="Sky TG24" tvg-logo="https://raw.githubusercontent.com/xN1ckuz/OpenIPTVItaly/refs/heads/main/Logos/50-skytg24.png" group-title="News",Sky TG24
 https://hlslive-web-gcdn-skycdn-it.akamaized.net/TACT/12221/web/master.m3u8?hdnts=st=1764666351~exp=1829466206~acl=/*~hmac=b0e9165b6c55027903ad103c8219f363d8765eb300c0d9a339e9767fc3509556
 #EXTINF:-1 tvg-id="TGCom24.it" tvg-chno="51" tvg-name="TGCOM 24" tvg-logo="https://i.imgur.com/fPmvbGH.png" group-title="News",TGCOM 24
-https://d3k8wzt41aflvx.cloudfront.net/TGCOM24/Live.m3u8
+https://live03-col.msf.cdn.mediaset.net/live/ch-kf/kf-clr.isml/manifest_hd.mpd
 #EXTINF:-1 tvg-id="" tvg-chno="241" tvg-name="FRANCE 24" tvg-logo="https://provider-static.plex.tv/epg/cms/production/d5065d4c-eb84-4fd6-862f-655ff5ca01cd/france24fastenglish_logo_dark_-_David_COURET.png" group-title="News",FRANCE 24
 https://epg.provider.plex.tv/library/parts/6430a9dcfc3be594776d55f4-678fe7959407a53556d3e8eb.m3u8?includeAllStreams=1&X-Plex-Product=Plex+Mediaverse&X-Plex-Token=ReeL7vsBisvCW9xebomo
 #EXTINF:-1 tvg-id="" tvg-chno="246" tvg-name="IlSole24ORE TV" tvg-logo="https://provider-static.plex.tv/epg/cms/production/81e4bfb2-79b6-433f-9501-7e93698aa587/251113_IlSole24OreTV_logoKWHT_REALLYRDX.png" group-title="News",IlSole24ORE TV
@@ -1139,8 +1145,6 @@ https://viamotionhsi.netplus.ch/live/eds/rsila1hd/browser-dash/rsila1hd.mpd
 https://viamotionhsi.netplus.ch/live/eds/rsila2hd/browser-dash/rsila2hd.mpd
 #EXTINF:-1 tvg-id="" tvg-chno="" tvg-name="Shemaroo Bollywood" tvg-logo="https://provider-static.plex.tv/epg/cms/production/aca5fb4a-3f31-4527-82d4-80b718821f1f/ShemarooBollywood_logo_dark_-_Shemaroo_USArdx.png" group-title="Internazionali",Shemaroo Bollywood
 https://epg.provider.plex.tv/library/parts/6430a9dcfc3be594776d55f4-62d1a58e520656fda09e609d.m3u8?includeAllStreams=1&X-Plex-Product=Plex+Mediaverse&X-Plex-Token=ReeL7vsBisvCW9xebomo
-#EXTINF:-1 tvg-id="" tvg-chno="" tvg-name="TGCOM24 HD Europa" tvg-logo="" group-title="Internazionali",TGCOM24 HD Europa
-https://link.api.eu.theplatform.com/s/PR1GhC/v79XAXXlVZqO
 #EXTINF:-1 tvg-id="" tvg-chno="801" tvg-name="Rai 3 TGR Valle d'Aosta" tvg-logo="https://raw.githubusercontent.com/xN1ckuz/OpenIPTVItaly/refs/heads/main/Logos/801-rai3tgrvalledaosta.png" group-title="Rai 3 TGR",Rai 3 TGR Valle d'Aosta
 https://tgrvaldaosta-live.akamaized.net/hls/live/2025577/tgrvaldaosta/tgrvaldaosta/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-chno="802" tvg-name="Rai 3 TGR Piemonte" tvg-logo="https://raw.githubusercontent.com/xN1ckuz/OpenIPTVItaly/refs/heads/main/Logos/802-rai3tgrpiemonte.png" group-title="Rai 3 TGR",Rai 3 TGR Piemonte
@@ -1200,7 +1204,7 @@ https://qvcit-live5.akamaized.net/hls/live/20001203/livestreamqvcit01cln/1/720p.
 #EXTINF:-1 tvg-id="" tvg-chno="53" tvg-name="Italia 53" tvg-logo="https://raw.githubusercontent.com/xN1ckuz/OpenIPTVItaly/refs/heads/main/Logos/53-italia53.png" group-title="Altri canali",Italia 53
 https://liveac115b.b-cdn.net/canale3.smil/chunklist_b1100000.m3u8
 #EXTINF:-1 tvg-id="il61" tvg-chno="61" tvg-name="il61" tvg-logo="https://raw.githubusercontent.com/xN1ckuz/OpenIPTVItaly/refs/heads/main/Logos/61-il61.png" group-title="Altri canali",il61
-https://5a1178b42cc03.streamlock.net/travel/travel/playlist.m3u8
+https://5a1178b42cc03.streamlock.net/travel/travel/chunklist_w2126077193.m3u8
 #EXTINF:-1 tvg-id="AlmaTV.it" tvg-chno="65" tvg-name="Alma TV" tvg-logo="https://raw.githubusercontent.com/xN1ckuz/OpenIPTVItaly/refs/heads/main/Logos/65-almatv.png" group-title="Altri canali",Alma TV
 https://5f11919dca3bd.streamlock.net/almatv/_definst_/almatv/playlist.m3u8
 #EXTINF:-1 tvg-id="BomChannel.it" tvg-chno="68" tvg-name="BOM CHANNEL" tvg-logo="https://raw.githubusercontent.com/xN1ckuz/OpenIPTVItaly/refs/heads/main/Logos/68-bomchannel.png" group-title="Altri canali",BOM CHANNEL
@@ -1218,7 +1222,7 @@ https://64b16f23efbee.streamlock.net/canale157/canale157/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-chno="234" tvg-name="Cusano News 7" tvg-logo="https://i.imgur.com/L49Ie1Q.png" group-title="Altri canali",Cusano News 7
 https://router.xdevel.com/video1s975363-1596/stream/playlist.m3u8
 #EXTINF:-1 tvg-id="la7d" tvg-chno="239" tvg-name="La7 d" tvg-logo="https://i.imgur.com/sM0A3GD.png" group-title="Altri canali",La7 d
-https://d15umi5iaezxgx.cloudfront.net/LA7D/DRM/DASH/Live.mpd
+https://d15umi5iaezxgx.cloudfront.net/HBBTV/LA7D/DASH-B/Live.mpd
 #EXTINF:-1 tvg-id="" tvg-chno="248" tvg-name="Tci" tvg-logo="https://i.imgur.com/lCZTaKs.jpg" group-title="Altri canali",Tci
 https://tbn-jw.cdn.vustreams.com/live/tci/live.isml/2b7d53c5-b504-4d26-b25f-a70deb8d0faf.m3u8
 #EXTINF:-1 tvg-id="" tvg-chno="255" tvg-name="Maria Vision" tvg-logo="https://i.imgur.com/fdx5YXi.png" group-title="Altri canali",Maria Vision
@@ -1259,7 +1263,7 @@ https://d3k8wzt41aflvx.cloudfront.net/RAIHD/Live.m3u8
 https://d3k8wzt41aflvx.cloudfront.net/RAIUSA/Live.m3u8
 #EXTINF:-1 tvg-id="" tvg-chno="" tvg-name="Rai Italia Sud America" tvg-logo="https://i.imgur.com/riXPOTh.png" group-title="Altri canali",Rai Italia Sud America
 https://d3k8wzt41aflvx.cloudfront.net/RAISA/Live.m3u8
-#EXTINF:-1 tvg-id="" tvg-chno="" tvg-name="Sposi TV" tvg-logo="https://8da6b7972c.clvaw-cdnwnd.com/be7080dae791f33bfe816c65a7e8b2d9/200000052-b0c44b0c46/700/sposi%20tv%20logo%20trasoarente.webp" group-title="Altri canali",Sposi TV
+#EXTINF:-1 tvg-id="" tvg-chno="" tvg-name="Sposi TV (offline)" tvg-logo="https://8da6b7972c.clvaw-cdnwnd.com/be7080dae791f33bfe816c65a7e8b2d9/200000052-b0c44b0c46/700/sposi%20tv%20logo%20trasoarente.webp" group-title="Altri canali",Sposi TV (offline)
 https://stream10.xdevel.com/video4s978704-3076/stream/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-chno="" tvg-name="Teledehon" tvg-logo="https://raw.githubusercontent.com/xN1ckuz/OpenIPTVItaly/refs/heads/main/Logos/19-teledehon.png" group-title="Altri canali",Teledehon
 https://64b16f23efbee.streamlock.net/teledehonapp/ngrp:teledehonapp_all/playlist.m3u8
